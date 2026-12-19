@@ -1,0 +1,21 @@
+name: Build Windows portable app
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Package
+        run: npx electron-packager . --platform=win32 --arch=x64 --icon=icon.ico --overwrite --out=dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hongguo-web-desktop-win32-x64
+          path: dist/
